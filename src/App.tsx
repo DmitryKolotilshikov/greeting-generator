@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { OccasionType, ToneType, type LanguageType } from "./types";
-import { LANGUAGES } from "./constants";
-import { generateGreeting } from "./services/geminiService";
+
+import { generateGreeting, generateGreetingImage } from "./services/geminiService";
 import { Header } from "./components/Header";
 import { AppTitle } from "./components/AppTitle";
 import { OccasionButton } from "./components/OccasionButton";
-import { Cake, Snowflake } from "lucide-react";
+import { Cake, Snowflake, Sparkles } from "lucide-react";
 import { UserDetailsSection } from "./components/UserDetailsSection";
+import { ExtraDetailsSection } from "./components/ExtraDetailsSection";
+import { GenerateButton } from "./components/GenerateButton";
+import { ResultSection } from "./components/ResultSection";
 
 function App() {
   const [occasion, setOccasion] = useState<OccasionType>(OccasionType.BIRTHDAY);
@@ -17,8 +20,10 @@ function App() {
   const [language, setLanguage] = useState<LanguageType>("Русский");
 
   const [generatedText, setGeneratedText] = useState<string>("");
+  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [isImageEnabled, setIsImageEnabled] = useState<boolean>(false);
 
   const handleGenerate = async (): Promise<void> => {
     if (!name.trim()) {
@@ -29,11 +34,23 @@ function App() {
     setError(null);
     setLoading(true);
     setGeneratedText("");
+    setGeneratedImageUrl(null);
 
     try {
-      const result = await generateGreeting(occasion, name, age, interests, tone, language);
+      const tasks: Promise<any>[] = [generateGreeting(occasion, name, age, interests, tone, language)];
 
-      setGeneratedText(result);
+      if (isImageEnabled) {
+        tasks.push(generateGreetingImage(occasion, tone, interests));
+      }
+
+      const results = await Promise.all(tasks);
+
+      const textResult = results[0];
+      setGeneratedText(textResult);
+
+      if (isImageEnabled && results[1]) {
+        setGeneratedImageUrl(results[1]);
+      }
     } catch (err: any) {
       setError(err.message || "Произошла ошибка");
     } finally {
@@ -44,7 +61,7 @@ function App() {
   return (
     <div className="min-h-screen bg-[#FAF5FF]">
       <Header />
-      {error}
+      {generatedImageUrl && <img src={generatedImageUrl} alt="" width="300" height="300" />}
 
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="max-w-7xl mx-auto">
@@ -90,30 +107,28 @@ function App() {
                 setError={setError}
                 setInterests={setInterests}
               />
+
+              <ExtraDetailsSection
+                error={error}
+                language={language}
+                selectedTone={tone}
+                isImageEnabled={isImageEnabled}
+                setTone={setTone}
+                setLanguage={setLanguage}
+                setIsImageEnabled={setIsImageEnabled}
+              />
+
+              <GenerateButton isLoading={loading} onClick={handleGenerate}>
+                <Sparkles className={`w-5 h-5 ${loading ? "animate-spin" : "group-hover:animate-pulse"}`} />
+                {loading ? "Сочиняем..." : "Сгенерировать"}
+              </GenerateButton>
             </div>
 
             {/* Правая колонка */}
-            <div className="lg:col-span-7 h-full">2</div>
+            <div className="lg:col-span-7 h-full">
+              <ResultSection content={generatedText} isLoading={loading} imageUrl={generatedImageUrl} />
+            </div>
           </div>
-
-          {Object.values(ToneType).map((tone) => (
-            <button key={tone} onClick={() => setTone(tone)}>
-              {tone}
-            </button>
-          ))}
-          <br />
-          <select value={language} onChange={(e) => setLanguage(e.target.value as LanguageType)}>
-            {LANGUAGES.map((lang) => (
-              <option value={lang} key={lang}>
-                {lang}
-              </option>
-            ))}
-          </select>
-
-          <hr />
-          <button onClick={handleGenerate} disabled={loading}>
-            СОЗДАТЬ МАГИЮ
-          </button>
         </div>
       </main>
     </div>
