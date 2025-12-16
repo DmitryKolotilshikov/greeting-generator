@@ -24,6 +24,7 @@ export default defineConfig([
       prettier
     },
     rules: {
+      "@typescript-eslint/no-explicit-any": "warn",
       "prettier/prettier": [
         "error",
         {
