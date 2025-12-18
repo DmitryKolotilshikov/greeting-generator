@@ -32,7 +32,7 @@ export const ExtraDetailsSection: FC<IExtraDetailsSectionProps> = ({
 
       <ToneSelector selectedTone={selectedTone} setTone={setTone} />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-4 mt-4">
         <div className="relative group">
           <label className="block text-sm font-medium text-gray-700 mb-1 ml-1">Язык</label>
           <div className="relative">
@@ -58,26 +58,26 @@ export const ExtraDetailsSection: FC<IExtraDetailsSectionProps> = ({
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="flex items-center">
-        <label
-          className={`
-                relative flex items-center p-3 rounded-xl border-2 cursor-pointer w-full h-[52px] mt-6 transition-all duration-200 select-none
+        <div className="flex items-center pt-2 sm:pt-6">
+          <label
+            className={`
+                relative flex items-center p-3 rounded-xl border-2 cursor-pointer w-full h-[52px] transition-all duration-200 select-none
                 ${isImageEnabled ? "border-purple-500 bg-purple-50" : "border-gray-100 bg-white hover:border-purple-200"}
             `}
-        >
-          <input
-            type="checkbox"
-            className="w-5 h-5 text-purple-600 border-gray-300 rounded focus:ring-purple-500 accent-purple-600"
-            checked={isImageEnabled}
-            onChange={(e) => setIsImageEnabled(e.target.checked)}
-          />
-          <span className={`ml-3 text-sm font-medium ${isImageEnabled ? "text-purple-700" : "text-gray-700"}`}>
-            Сгенерировать открытку
-          </span>
-          {isImageEnabled && <ImageIcon className="w-4 h-4 ml-auto text-purple-600" />}
-        </label>
+          >
+            <input
+              type="checkbox"
+              className="w-5 h-5 text-purple-600 border-gray-300 rounded focus:ring-purple-500 accent-purple-600"
+              checked={isImageEnabled}
+              onChange={(e) => setIsImageEnabled(e.target.checked)}
+            />
+            <span className={`ml-3 text-sm font-medium ${isImageEnabled ? "text-purple-700" : "text-gray-700"}`}>
+              Сгенерировать открытку
+            </span>
+            {isImageEnabled && <ImageIcon className="w-4 h-4 ml-auto text-purple-600" />}
+          </label>
+        </div>
       </div>
 
       {error && <p className="text-red-500 text-sm ml-1 animate-pulse">{error}</p>}

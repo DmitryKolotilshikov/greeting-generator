@@ -68,7 +68,7 @@ function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             {/* Левая колонка */}
-            <div className="lg:col-span-5 space-y-10">
+            <div className="lg:col-span-5 sm:space-y-10 space-y-8">
               {/* Выбор типа праздника */}
               <section className="space-y-4">
                 <div className="flex justify-between items-center">
