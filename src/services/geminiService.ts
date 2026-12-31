@@ -38,7 +38,7 @@ export const generateGreeting = async (
     `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: prompt,
       config: {
         temperature: tone === ToneType.ADULT ? 0.9 : 0.8, // больше число = креативнее контент
@@ -72,7 +72,7 @@ export const generateGreetingImage = async (
     `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash-image",
+      model: "gemini-3.1-flash-lite-image",
       contents: prompt,
       config: {
         imageConfig: {
