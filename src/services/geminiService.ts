@@ -72,8 +72,8 @@ export const generateGreetingImage = async (
     `;
 
     const response = await ai.models.generateContent({
-      // model: "gemini-3.1-flash-lite-image",
-      model: "gemini-2.5-flash-image",
+      model: "gemini-3.1-flash-lite-image",
+      // model: "gemini-2.5-flash-image",
       contents: prompt,
       config: {
         imageConfig: {
